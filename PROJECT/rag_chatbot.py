@@ -290,7 +290,7 @@ class FraudRAGChatbot:
         # Build FAISS flat inner-product index
         self.index = self._faiss.IndexFlatIP(matrix.shape[1])
         self.index.add(matrix)
-        print(f"✅ Chatbot ready — {len(self.docs)} documents indexed.")
+        print(f"Chatbot ready - {len(self.docs)} documents indexed.")
 
     def _scope_check(self, question):
         """Return True if clearly out of scope."""
@@ -311,7 +311,7 @@ class FraudRAGChatbot:
 
         if self._scope_check(question):
             return (
-                "⚠️ Out of context: This chatbot only answers questions about the "
+                "Out of context: This chatbot only answers questions about the "
                 "credit card fraud dataset. Ask about fraud rates, transaction amounts, "
                 "merchant categories, ML models, feature engineering, etc."
             )
@@ -342,7 +342,7 @@ class FraudRAGChatbot:
             answer += " | " + second
 
         topic = top_doc["topic"].replace("_", " ").title()
-        return f"📊 [{topic}] {answer}"
+        return f"[{topic}] {answer}"
 
 
 # ──────────────────────────────────────────────────────────────────
