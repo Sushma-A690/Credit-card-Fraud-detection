@@ -264,7 +264,7 @@ st.markdown("")
 # TABS
 # ─────────────────────────────────────────────────────
 t1, t2, t3, t4, t5 = st.tabs([
-    "📋 Dataset", "⚖️ Imbalance", "🔧 Features", "🤖 Predict", "💬 RAG Chatbot"
+    "Dataset", "Imbalance", "Features", "Predict", "RAG Chatbot"
 ])
 
 
@@ -367,7 +367,7 @@ with t2:
 
     st.markdown("**Why not SMOTE?**")
     st.table(pd.DataFrame({
-        "Method":     ["class_weight='balanced' ✅", "SMOTE", "Undersampling"],
+        "Method":     ["class_weight='balanced'", "SMOTE", "Undersampling"],
         "How it works": [
             "Multiplies loss for minority class during training",
             "Creates synthetic fraud samples",
@@ -477,15 +477,15 @@ with t4:
         proba       = float(model.predict_proba(X_proc)[0,1])
         pred        = int(proba >= 0.5)
 
-        risk  = "🔴 High Risk" if proba >= 0.6 else "🟡 Medium Risk" if proba >= 0.3 else "🟢 Low Risk"
+        risk  = "High Risk" if proba >= 0.6 else "Medium Risk" if proba >= 0.3 else "Low Risk"
         ba, bb, bc = st.columns(3)
 
         with ba:
             if pred == 1:
-                st.markdown(f'<div class="fraud-badge"><h2>🚨 FRAUD</h2><h3>{risk}</h3></div>',
+                st.markdown(f'<div class="fraud-badge"><h2>FRAUD</h2><h3>{risk}</h3></div>',
                             unsafe_allow_html=True)
             else:
-                st.markdown(f'<div class="legit-badge"><h2>✅ LEGITIMATE</h2><h3>{risk}</h3></div>',
+                st.markdown(f'<div class="legit-badge"><h2>LEGITIMATE</h2><h3>{risk}</h3></div>',
                             unsafe_allow_html=True)
 
         with bb:
@@ -518,7 +518,7 @@ with t4:
         for name, m in trained.items():
             p = float(m.predict_proba(X_proc)[0,1])
             votes.append({"Model": name, "Probability": f"{p:.4f}",
-                          "Verdict": "🚨 Fraud" if p >= 0.5 else "✅ Legit"})
+                          "Verdict": "Fraud" if p >= 0.5 else "Legit"})
         st.dataframe(pd.DataFrame(votes), use_container_width=True, hide_index=True)
 
 
@@ -543,10 +543,10 @@ with t5:
         bot, err = get_chatbot()
 
     if err:
-        st.error(f"❌ {err}")
+        st.error(err)
         st.code("pip install faiss-cpu scikit-learn")
     else:
-        st.success("✅ Chatbot ready — no API key required!")
+        st.success("Chatbot ready - no API key required!")
 
         # Quick questions
         st.markdown("**Quick questions (click to ask):**")
@@ -591,5 +591,5 @@ with t5:
         # Display messages newest-first
         for turn in reversed(st.session_state.msgs):
             st.markdown(f"**You:** {turn['q']}")
-            st.info(f"🤖 **Bot:** {turn['a']}")
+            st.info(f"**Bot:** {turn['a']}")
             st.markdown("---")

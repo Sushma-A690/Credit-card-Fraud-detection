@@ -290,7 +290,6 @@ class FraudRAGChatbot:
         # Build FAISS flat inner-product index
         self.index = self._faiss.IndexFlatIP(matrix.shape[1])
         self.index.add(matrix)
-        print(f"Chatbot ready - {len(self.docs)} documents indexed.")
 
     def _scope_check(self, question):
         """Return True if clearly out of scope."""
